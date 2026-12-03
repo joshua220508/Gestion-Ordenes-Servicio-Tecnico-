@@ -1,0 +1,135 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="reporte_general_ordenes" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a1b2c3d4-1111-4111-8111-111111111101">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="PG_ServicioTecnico"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<query language="SQL"><![CDATA[SELECT
+    o.id_orden,
+    c.nombre AS nombre_cliente,
+    o.fecha_orden,
+    o.tipo_servicio,
+    o.costo,
+    o.estado
+FROM servicios.ordenes_servicio o
+INNER JOIN servicios.clientes c ON o.id_cliente = c.id_cliente
+ORDER BY o.fecha_orden ASC, o.id_orden ASC]]></query>
+	<field name="id_orden" class="java.lang.Integer"/>
+	<field name="nombre_cliente" class="java.lang.String"/>
+	<field name="fecha_orden" class="java.sql.Date"/>
+	<field name="tipo_servicio" class="java.lang.String"/>
+	<field name="costo" class="java.math.BigDecimal"/>
+	<field name="estado" class="java.lang.String"/>
+	<variable name="TOTAL_ORDENES" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{id_orden}]]></expression>
+	</variable>
+	<variable name="TOTAL_COSTO" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{costo}]]></expression>
+	</variable>
+	<title height="72" splitType="Stretch">
+		<element kind="rectangle" uuid="a1b2c3d4-1111-4111-8111-111111111102" x="0" y="0" width="555" height="62" backcolor="#1F3A5F" mode="Opaque">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111103" x="14" y="10" width="370" height="24" forecolor="#FFFFFF" fontName="SansSerif" fontSize="16.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Reporte General de Órdenes de Servicio]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111104" x="14" y="34" width="370" height="18" forecolor="#D9E2EC" fontName="SansSerif" fontSize="10.0" vTextAlign="Middle">
+			<text><![CDATA[Listado consolidado de órdenes registradas en el sistema]]></text>
+		</element>
+		<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111105" x="390" y="21" width="152" height="20" forecolor="#FFFFFF" fontName="SansSerif" fontSize="9.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Fecha: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></expression>
+		</element>
+	</title>
+	<columnHeader height="26" splitType="Stretch">
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111106" x="0" y="0" width="45" height="26" forecolor="#FFFFFF" backcolor="#2C4D75" mode="Opaque" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box leftPadding="4" rightPadding="4"/>
+			<text><![CDATA[ID]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111107" x="45" y="0" width="125" height="26" forecolor="#FFFFFF" backcolor="#2C4D75" mode="Opaque" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box leftPadding="4" rightPadding="4"/>
+			<text><![CDATA[Cliente]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111108" x="170" y="0" width="75" height="26" forecolor="#FFFFFF" backcolor="#2C4D75" mode="Opaque" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box leftPadding="4" rightPadding="4"/>
+			<text><![CDATA[Fecha]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111109" x="245" y="0" width="155" height="26" forecolor="#FFFFFF" backcolor="#2C4D75" mode="Opaque" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box leftPadding="4" rightPadding="4"/>
+			<text><![CDATA[Tipo de Servicio]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111110" x="400" y="0" width="75" height="26" forecolor="#FFFFFF" backcolor="#2C4D75" mode="Opaque" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box leftPadding="4" rightPadding="4"/>
+			<text><![CDATA[Costo]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111111" x="475" y="0" width="80" height="26" forecolor="#FFFFFF" backcolor="#2C4D75" mode="Opaque" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box leftPadding="4" rightPadding="4"/>
+			<text><![CDATA[Estado]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="22" splitType="Stretch">
+			<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111112" x="0" y="0" width="45" height="22" stretchType="ElementGroupHeight" fontName="SansSerif" fontSize="9.0" textAdjust="StretchHeight" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle">
+				<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#D9E2EC"/>
+				</box>
+				<expression><![CDATA[$F{id_orden}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111113" x="45" y="0" width="125" height="22" stretchType="ElementGroupHeight" fontName="SansSerif" fontSize="9.0" textAdjust="StretchHeight" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+				<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#D9E2EC"/>
+				</box>
+				<expression><![CDATA[$F{nombre_cliente}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111114" x="170" y="0" width="75" height="22" stretchType="ElementGroupHeight" fontName="SansSerif" fontSize="9.0" textAdjust="StretchHeight" pattern="dd/MM/yyyy" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle">
+				<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#D9E2EC"/>
+				</box>
+				<expression><![CDATA[$F{fecha_orden}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111115" x="245" y="0" width="155" height="22" stretchType="ElementGroupHeight" fontName="SansSerif" fontSize="9.0" textAdjust="StretchHeight" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+				<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#D9E2EC"/>
+				</box>
+				<expression><![CDATA[$F{tipo_servicio}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111116" x="400" y="0" width="75" height="22" stretchType="ElementGroupHeight" fontName="SansSerif" fontSize="9.0" textAdjust="StretchHeight" pattern="$#,##0.00" blankWhenNull="true" hTextAlign="Right" vTextAlign="Middle">
+				<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#D9E2EC"/>
+				</box>
+				<expression><![CDATA[$F{costo}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111117" x="475" y="0" width="80" height="22" stretchType="ElementGroupHeight" fontName="SansSerif" fontSize="9.0" textAdjust="StretchHeight" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle">
+				<box topPadding="3" leftPadding="4" bottomPadding="3" rightPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#D9E2EC"/>
+				</box>
+				<expression><![CDATA[$F{estado}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="24" splitType="Stretch">
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111118" x="0" y="6" width="250" height="16" forecolor="#64748B" fontName="SansSerif" fontSize="8.0" vTextAlign="Middle">
+			<text><![CDATA[Sistema de Servicio Técnico — Reporte General]]></text>
+		</element>
+		<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111119" x="430" y="6" width="85" height="16" forecolor="#64748B" fontName="SansSerif" fontSize="8.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["Página " + $V{PAGE_NUMBER} + " de"]]></expression>
+		</element>
+		<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111120" x="515" y="6" width="40" height="16" forecolor="#64748B" fontName="SansSerif" fontSize="8.0" evaluationTime="Report" hTextAlign="Left" vTextAlign="Middle">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="64" splitType="Stretch">
+		<element kind="rectangle" uuid="a1b2c3d4-1111-4111-8111-111111111121" x="0" y="12" width="555" height="44" backcolor="#F1F5F9" mode="Opaque">
+			<pen lineWidth="1.0" lineColor="#1F3A5F"/>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111122" x="16" y="22" width="150" height="24" forecolor="#1F3A5F" fontName="SansSerif" fontSize="10.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Total de órdenes:]]></text>
+		</element>
+		<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111123" x="166" y="22" width="80" height="24" forecolor="#0F172A" fontName="SansSerif" fontSize="11.0" bold="true" vTextAlign="Middle">
+			<expression><![CDATA[$V{TOTAL_ORDENES} != null ? $V{TOTAL_ORDENES} : 0]]></expression>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4111-8111-111111111124" x="300" y="22" width="145" height="24" forecolor="#1F3A5F" fontName="SansSerif" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Costo total acumulado:]]></text>
+		</element>
+		<element kind="textField" uuid="a1b2c3d4-1111-4111-8111-111111111125" x="450" y="22" width="90" height="24" forecolor="#0F172A" fontName="SansSerif" fontSize="11.0" pattern="$#,##0.00" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$V{TOTAL_COSTO} != null ? $V{TOTAL_COSTO} : java.math.BigDecimal.ZERO]]></expression>
+		</element>
+	</summary>
+</jasperReport>

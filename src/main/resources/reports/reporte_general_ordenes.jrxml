@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="reporte_general_ordenes" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="25" bottomMargin="25"
+              whenNoDataType="NoDataSection" uuid="da4bfe0d-41a2-5bc3-9db4-3d3b085b5ce8">
+    <style name="Base" isDefault="true" fontName="DejaVu Sans" fontSize="9"/>
+    <style name="Titulo" style="Base" forecolor="#1F3A5F" fontSize="16" isBold="true"/>
+    <style name="Encabezado" style="Base" mode="Opaque" forecolor="#FFFFFF" backcolor="#1F3A5F" isBold="true"/>
+    <style name="Celda" style="Base">
+        <box leftPadding="3" rightPadding="3"/>
+    </style>
+    <style name="Total" style="Base" isBold="true"/>
+    
+    <queryString>
+        <![CDATA[SELECT o.id_orden, o.fecha_orden, c.nombre AS cliente, c.telefono, c.correo,
+       o.tipo_servicio, o.estado, o.costo
+FROM servicios.ordenes_servicio o
+JOIN servicios.clientes c ON c.id_cliente = o.id_cliente
+ORDER BY o.fecha_orden, o.id_orden]]>
+    </queryString>
+    <field name="id_orden" class="java.lang.Integer"/>
+    <field name="fecha_orden" class="java.sql.Date"/>
+    <field name="cliente" class="java.lang.String"/>
+    <field name="telefono" class="java.lang.String"/>
+    <field name="correo" class="java.lang.String"/>
+    <field name="tipo_servicio" class="java.lang.String"/>
+    <field name="estado" class="java.lang.String"/>
+    <field name="costo" class="java.math.BigDecimal"/>
+    <variable name="TOTAL_COSTO" class="java.math.BigDecimal" calculation="Sum">
+        <variableExpression><![CDATA[$F{costo}]]></variableExpression>
+    </variable>
+    <title>
+        <band height="50">
+            <staticText><reportElement style="Titulo" x="0" y="0" width="555" height="30"/><textElement textAlignment="Left" verticalAlignment="Middle"/><text><![CDATA[Reporte general de órdenes de servicio]]></text></staticText>
+            <textField textAdjust="StretchHeight"><reportElement style="Celda" x="0" y="30" width="555" height="16"/><textElement textAlignment="Left" verticalAlignment="Middle"/><textFieldExpression><![CDATA["Generado el " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression></textField></band>
+    </title>
+    <columnHeader>
+        <band height="20">
+            <staticText><reportElement style="Encabezado" x="0" y="0" width="40" height="20"/><textElement textAlignment="Center" verticalAlignment="Middle"/><text><![CDATA[N.º]]></text></staticText>
+            <staticText><reportElement style="Encabezado" x="40" y="0" width="65" height="20"/><textElement textAlignment="Center" verticalAlignment="Middle"/><text><![CDATA[Fecha]]></text></staticText>
+            <staticText><reportElement style="Encabezado" x="105" y="0" width="130" height="20"/><textElement textAlignment="Left" verticalAlignment="Middle"/><text><![CDATA[Cliente]]></text></staticText>
+            <staticText><reportElement style="Encabezado" x="235" y="0" width="160" height="20"/><textElement textAlignment="Left" verticalAlignment="Middle"/><text><![CDATA[Tipo de servicio]]></text></staticText>
+            <staticText><reportElement style="Encabezado" x="395" y="0" width="80" height="20"/><textElement textAlignment="Center" verticalAlignment="Middle"/><text><![CDATA[Estado]]></text></staticText>
+            <staticText><reportElement style="Encabezado" x="475" y="0" width="80" height="20"/><textElement textAlignment="Right" verticalAlignment="Middle"/><text><![CDATA[Costo]]></text></staticText></band>
+    </columnHeader>
+    <detail>
+        <band height="18" splitType="Prevent">
+            <textField textAdjust="StretchHeight"><reportElement style="Celda" stretchType="ContainerHeight" x="0" y="0" width="40" height="18"/><textElement textAlignment="Center" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{id_orden}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight" pattern="dd/MM/yyyy"><reportElement style="Celda" stretchType="ContainerHeight" x="40" y="0" width="65" height="18"/><textElement textAlignment="Center" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{fecha_orden}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight"><reportElement style="Celda" stretchType="ContainerHeight" x="105" y="0" width="130" height="18"/><textElement textAlignment="Left" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{cliente}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight"><reportElement style="Celda" stretchType="ContainerHeight" x="235" y="0" width="160" height="18"/><textElement textAlignment="Left" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{tipo_servicio}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight"><reportElement style="Celda" stretchType="ContainerHeight" x="395" y="0" width="80" height="18"/><textElement textAlignment="Center" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression></textField>
+            <textField textAdjust="StretchHeight" pattern="#,##0.00"><reportElement style="Celda" stretchType="ContainerHeight" x="475" y="0" width="80" height="18"/><textElement textAlignment="Right" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$F{costo}]]></textFieldExpression></textField></band>
+    </detail>
+    <pageFooter>
+        <band height="20">
+            <textField textAdjust="StretchHeight"><reportElement style="Celda" x="0" y="4" width="555" height="16"/><textElement textAlignment="Right" verticalAlignment="Middle"/><textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression></textField></band>
+    </pageFooter>
+    <summary>
+        <band height="30">
+            <textField textAdjust="StretchHeight"><reportElement style="Total" x="0" y="8" width="250" height="18"/><textElement textAlignment="Left" verticalAlignment="Middle"/><textFieldExpression><![CDATA["Total de órdenes: " + $V{REPORT_COUNT}]]></textFieldExpression></textField>
+            <staticText><reportElement style="Total" x="355" y="8" width="120" height="18"/><textElement textAlignment="Right" verticalAlignment="Middle"/><text><![CDATA[Costo total:]]></text></staticText>
+            <textField textAdjust="StretchHeight" pattern="#,##0.00"><reportElement style="Total" x="475" y="8" width="80" height="18"/><textElement textAlignment="Right" verticalAlignment="Middle"/><textFieldExpression><![CDATA[$V{TOTAL_COSTO}]]></textFieldExpression></textField></band>
+    </summary>
+    <noData>
+        <band height="60">
+            <staticText><reportElement style="Titulo" x="0" y="0" width="555" height="30"/><textElement textAlignment="Left" verticalAlignment="Middle"/><text><![CDATA[Reporte general de órdenes de servicio]]></text></staticText>
+            <staticText><reportElement style="Base" x="0" y="35" width="555" height="20"/><textElement textAlignment="Left" verticalAlignment="Middle"/><text><![CDATA[No hay órdenes de servicio para mostrar.]]></text></staticText></band>
+    </noData>
+</jasperReport>

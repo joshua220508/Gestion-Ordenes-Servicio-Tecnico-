@@ -1,0 +1,4 @@
+# Copiar como config.properties (en esta misma carpeta) y ajustar.
+db.url=jdbc:postgresql://localhost:5432/bdservicio_tecnico
+db.user=postgres
+db.password=cambia_esta_clave
